@@ -5,7 +5,7 @@ const APP = 'lean-plan';
 const SECTIONS = ['settings', 'weighIns', 'scans', 'foods', 'exercises', 'lists'];
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
-export const LIMITS = { weight: { min: 30, max: 300 }, fat: { min: 3, max: 70 } };
+export const LIMITS = { weight: { min: 30, max: 300, start: 80 }, fat: { min: 3, max: 70, start: 20 } };
 const within = (n, { min, max }) => typeof n === 'number' && n >= min && n <= max;
 
 const empty = () => Object.fromEntries(SECTIONS.map((name) => [name, {}]));
