@@ -4,14 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lean plan">
+<meta name="format-detection" content="telephone=no, date=no">
 <title>Lean plan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="components.css">
 </head>
 <body>
-<main class="page stack">
-  <h1 class="title">Lean plan</h1>
-  <p class="meta">No screens yet. <a href="ds.html">Design system</a></p>
-</main>
+<main class="page page--tabs stack"></main>
+<nav class="tabbar tabbar--fixed" aria-label="Main">
+  <a href="#today">Today</a>
+  <a href="#plan">Plan</a>
+</nav>
+<div class="sr-only" role="status" id="status"></div>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

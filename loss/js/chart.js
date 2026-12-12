@@ -1,11 +1,9 @@
 // Single-line chart with an optional goal and projected path.
 // All sizes and colours come from tokens through CSS.
 
+import { amount as format, fromDay, shortDate, toDay } from './format.js';
+
 const NS = 'http://www.w3.org/2000/svg';
-const DAY = 86400000;
-const toDay = (iso) => Date.parse(`${iso}T00:00:00Z`) / DAY;
-const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const dateText = (iso) => shortDate.format(new Date(`${iso}T00:00:00Z`));
 
 function svgEl(name, attrs = {}, text) {
   const el = document.createElementNS(NS, name);
@@ -15,23 +13,25 @@ function svgEl(name, attrs = {}, text) {
 }
 
 function ticksFor(low, high) {
-  const step = [0.5, 1, 2, 5, 10, 20, 50].find((s) => (high - low) / s <= 3) ?? 100;
-  const start = Math.floor(low / step) * step;
-  const end = Math.ceil(high / step) * step;
+  const step = [1, 2, 5, 10, 20, 50].find((s) => (high - low) / s <= 3) ?? 100;
+  let start = Math.floor(low / step) * step;
+  let end = Math.ceil(high / step) * step;
+  if (start === end) { start -= step; end += step; }
   const ticks = [];
   for (let t = start; t <= end + step / 2; t += step) ticks.push(t);
   return ticks;
 }
 
-// options: { label, unit, points: [{ date, value }], goal, projected: [{ date, value }] }
-export function renderChart(root, { label, unit, points, goal, projected = [] }) {
-  const amount = (n) => `${n.toFixed(1)}${unit === '%' ? '' : ' '}${unit}`;
+// options: { label, note, unit, points: [{ date, value }], goal, projected: [{ date, value }], range: [from, to] }
+// range keeps stacked charts on the same dates when one has gaps.
+export function renderChart(root, { label, note = '', unit, points, goal, projected = [], range = [] }) {
+  const amount = (n) => format(n, unit);
   const tickText = (n) => `${n}${unit === '%' ? '' : ' '}${unit}`;
 
   root.classList.add('chart');
   root.innerHTML = `
     <div class="chart__head">
-      <span data-label></span>
+      <span><span data-label></span> <span class="meta" data-note></span></span>
       <span><span class="meta" data-date></span> <span class="chart__value" data-value></span></span>
     </div>
     <div class="chart__plot" aria-hidden="true"></div>
@@ -39,11 +39,12 @@ export function renderChart(root, { label, unit, points, goal, projected = [] })
       <thead><tr><th scope="col">Date</th><th scope="col"></th></tr></thead><tbody></tbody></table></div>`;
   const $ = (selector) => root.querySelector(selector);
   $('[data-label]').textContent = label;
+  $('[data-note]').textContent = note;
   $('caption').textContent = goal === undefined ? label : `${label}, goal ${amount(goal)}`;
   $('th:last-child').textContent = label;
   for (const p of points) {
     const row = $('tbody').insertRow();
-    row.insertCell().textContent = dateText(p.date);
+    row.insertCell().textContent = shortDate(p.date);
     row.insertCell().textContent = amount(p.value);
   }
 
@@ -53,7 +54,7 @@ export function renderChart(root, { label, unit, points, goal, projected = [] })
 
   function select(index) {
     const p = points[index];
-    $('[data-date]').textContent = dateText(p.date);
+    $('[data-date]').textContent = shortDate(p.date);
     $('[data-value]').textContent = amount(p.value);
     marker?.setAttribute('cx', x(toDay(p.date)));
     marker?.setAttribute('cy', y(p.value));
@@ -69,7 +70,7 @@ export function renderChart(root, { label, unit, points, goal, projected = [] })
     const gap = parseFloat(css.getPropertyValue('--space-8'));
     const all = [...points, ...projected];
     const values = all.map((p) => p.value).concat(goal ?? []);
-    const days = all.map((p) => toDay(p.date));
+    const days = [...all.map((p) => p.date), ...range].map(toDay);
     const ticks = ticksFor(Math.min(...values), Math.max(...values));
     const [low, high] = [ticks[0], ticks.at(-1)];
     const [first, last] = [Math.min(...days), Math.max(...days)];
@@ -93,10 +94,10 @@ export function renderChart(root, { label, unit, points, goal, projected = [] })
       svg.append(svgEl('line', { class: 'chart__grid', x1: left, x2: right, y1: y(t), y2: y(t) }));
     });
 
-    const iso = (day) => new Date(day * DAY).toISOString().slice(0, 10);
-    svg.append(svgEl('text', { x: left, y: height - gap / 2 }, dateText(iso(first))));
-    if (first !== last) {
-      svg.append(svgEl('text', { x: right, y: height - gap / 2, 'text-anchor': 'end' }, dateText(iso(last))));
+    const single = first === last;
+    svg.append(svgEl('text', { x: single ? x(first) : left, y: height - gap / 2, 'text-anchor': single ? 'middle' : 'start' }, shortDate(fromDay(first))));
+    if (!single) {
+      svg.append(svgEl('text', { x: right, y: height - gap / 2, 'text-anchor': 'end' }, shortDate(fromDay(last))));
     }
 
     const path = (list) => list.map((p, i) => `${i ? 'L' : 'M'}${x(toDay(p.date))} ${y(p.value)}`).join('');
@@ -129,5 +130,6 @@ export function renderChart(root, { label, unit, points, goal, projected = [] })
   plot.addEventListener('pointerdown', nearest);
   plot.addEventListener('pointermove', nearest);
   plot.addEventListener('pointerleave', () => select(latest));
+  draw();
   new ResizeObserver(draw).observe(plot);
 }
