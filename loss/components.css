@@ -158,6 +158,10 @@ ul.card { padding-block: var(--space-8); }
   line-height: var(--leading-number);
   cursor: pointer;
   touch-action: manipulation;
+  /* Holding repeats, so it must not select text or open the callout. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 .stepper__value {
   display: flex;

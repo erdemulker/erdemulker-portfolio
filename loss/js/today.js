@@ -3,10 +3,10 @@ import { amount, fromDay, longDate, shortDate, toDay, today } from './format.js'
 import { setupStepper } from './stepper.js';
 import { renderChart } from './chart.js';
 
-const stepper = (id, label, unit, { min, max }) => `
+const stepper = (id, label, unit, { min, max, start }) => `
   <div class="field">
     <label for="${id}">${label}</label>
-    <div class="stepper" data-step="0.1" data-min="${min}" data-max="${max}" data-unit="${unit}">
+    <div class="stepper" data-step="0.1" data-min="${min}" data-max="${max}" data-start="${start}" data-unit="${unit}">
       <button type="button" class="stepper__button" data-dir="-1" aria-label="Decrease ${label.toLowerCase()} by 0.1 ${unit}">−</button>
       <label class="stepper__value"><input class="stepper__input" id="${id}" type="text" inputmode="decimal" autocomplete="off" aria-label="${label} in ${unit}" aria-describedby="entry-error"><span class="stepper__unit">${unit}</span></label>
       <button type="button" class="stepper__button" data-dir="1" aria-label="Increase ${label.toLowerCase()} by 0.1 ${unit}">+</button>
