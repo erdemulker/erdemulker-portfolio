@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Design system · Lean plan</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  .ds { max-width: calc(var(--content-max) * 2 + var(--space-32) * 3); margin-inline: auto; padding: var(--space-32) 0; }
+  .ds__head, .ds__section > h2, .ds__note { padding-inline: var(--space-16); }
+  .ds__section { margin-top: var(--space-32); }
+  .ds__note { margin-top: var(--space-4); }
+  .panes { display: flex; flex-wrap: wrap; margin-top: var(--space-12); }
+  .pane {
+    flex: 1 1 calc(var(--content-max) * 0.75);
+    min-width: 0;
+    padding: var(--space-16);
+    background: var(--bg);
+    color: var(--text);
+  }
+  .pane > .meta { margin-bottom: var(--space-12); }
+  .swatch { display: flex; align-items: center; gap: var(--space-12); }
+  .swatch__box { flex: none; width: var(--tap); height: var(--space-32); border: var(--line) solid var(--control-border); border-radius: var(--radius-control); }
+  .bar { height: var(--space-12); background: var(--text-muted); }
+  .shape { width: calc(var(--tap) * 2); height: var(--tap); border: var(--line) solid var(--control-border); }
+  .inline { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+</style>
+</head>
+<body>
+<main class="ds">
+  <header class="ds__head">
+    <h1 class="title">Design system</h1>
+    <p class="meta">All values are samples.</p>
+  </header>
+
+  <section class="ds__section" data-demo="colour"><h2 class="section-title">Colour</h2></section>
+  <section class="ds__section" data-demo="contrast">
+    <h2 class="section-title">Contrast</h2>
+    <p class="ds__note meta">Measured from tokens.css when this page loads. Text needs 4.5:1, controls and lines need 3:1.</p>
+  </section>
+  <section class="ds__section" data-demo="type"><h2 class="section-title">Type</h2></section>
+  <section class="ds__section" data-demo="space"><h2 class="section-title">Space and shape</h2></section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Card</h2>
+    <template>
+      <div class="card"><p>Surface, border and 16 px padding.</p></div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Progress bar</h2>
+    <template>
+      <div class="card stack">
+        <div>
+          <div class="split"><span>Calories</span><span>1,240 / 1,700 kcal</span></div>
+          <div class="progress__track" role="progressbar" aria-label="Calories" aria-valuemin="0" aria-valuemax="1700" aria-valuenow="1240" aria-valuetext="1,240 of 1,700 kcal"><div class="progress__fill" style="--value: 0.729"></div></div>
+        </div>
+        <div>
+          <div class="split"><span>Protein</span><span>92 / 140 g</span></div>
+          <div class="progress__track" role="progressbar" aria-label="Protein" aria-valuemin="0" aria-valuemax="140" aria-valuenow="92" aria-valuetext="92 of 140 g"><div class="progress__fill" style="--value: 0.657"></div></div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">List row</h2>
+    <template>
+      <ul class="card">
+        <li><div class="row"><span class="row__label">Fat mass</span><span class="row__number">18.0 kg</span></div></li>
+        <li><div class="row"><span class="row__label">Lean mass</span><span class="row__number">62.0 kg</span></div></li>
+        <li><div class="row"><span class="row__label">Custom food <span class="meta">12 Jan, 13:05</span></span><span class="row__number">320 kcal</span></div></li>
+      </ul>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Buttons</h2>
+    <p class="ds__note meta">One primary button per screen at most. The last one shows keyboard focus.</p>
+    <template>
+      <div class="inline">
+        <button type="button" class="button button--primary">Save</button>
+        <button type="button" class="button">Edit portion</button>
+        <button type="button" class="button is-focus">Focused</button>
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Number input</h2>
+    <p class="ds__note meta">Tap − or +, or type. Both 12.5 and 12,5 work.</p>
+    <template>
+      <div class="card stack">
+        <div class="split"><span>Set 1</span><span class="meta">Last time: 14 kg × 10</span></div>
+        <div class="field">
+          <label for="weight">Weight</label>
+          <div class="stepper" data-step="1" data-max="300" data-unit="kg">
+            <button type="button" class="stepper__button" data-dir="-1" aria-label="Decrease weight by 1 kg">−</button>
+            <label class="stepper__value"><input class="stepper__input" id="weight" type="text" inputmode="decimal" autocomplete="off" value="14" aria-label="Weight in kg"><span class="stepper__unit">kg</span></label>
+            <button type="button" class="stepper__button" data-dir="1" aria-label="Increase weight by 1 kg">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="reps">Reps</label>
+          <div class="stepper" data-step="1" data-max="100" data-unit="reps">
+            <button type="button" class="stepper__button" data-dir="-1" aria-label="Decrease by 1 rep">−</button>
+            <label class="stepper__value"><input class="stepper__input" id="reps" type="text" inputmode="numeric" autocomplete="off" value="10" aria-label="Reps"><span class="stepper__unit">reps</span></label>
+            <button type="button" class="stepper__button" data-dir="1" aria-label="Increase by 1 rep">+</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Text input</h2>
+    <p class="ds__note meta">Not in the brief. Needed to name custom foods.</p>
+    <template>
+      <div class="text-field">
+        <label for="food">Food name</label>
+        <input class="text-input" id="food" type="text" autocomplete="off" value="Lentil soup">
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Segmented control</h2>
+    <p class="ds__note meta">Only the day toggle is pill-shaped.</p>
+    <template>
+      <div class="stack">
+        <fieldset><legend class="sr-only">Day</legend>
+          <div class="segmented segmented--day">
+            <label><input type="radio" name="day" checked>Office</label>
+            <label><input type="radio" name="day">Home</label>
+          </div>
+        </fieldset>
+        <fieldset><legend class="sr-only">Workout</legend>
+          <div class="segmented">
+            <label><input type="radio" name="workout" checked>A</label>
+            <label><input type="radio" name="workout">B</label>
+            <label><input type="radio" name="workout">Mat</label>
+          </div>
+        </fieldset>
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Checkbox row</h2>
+    <p class="ds__note meta">The whole row is the tap target.</p>
+    <template>
+      <ul class="card">
+        <li><label class="row check"><input type="checkbox" class="check__box" checked><span class="row__label">Lunch bowl</span><span class="row__number">570 kcal <span class="meta">46 g protein</span></span></label></li>
+        <li><label class="row check"><input type="checkbox" class="check__box"><span class="row__label">Shake and apple</span><span class="row__number">310 kcal <span class="meta">33 g protein</span></span></label></li>
+        <li><label class="row check"><input type="checkbox" class="check__box"><span class="row__label">Cat-cow</span><span class="row__number">10 reps</span></label></li>
+      </ul>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Line chart</h2>
+    <p class="ds__note meta">Weight and fat % use separate charts on the same dates. Touch a chart to read another day.</p>
+    <template>
+      <div class="card stack">
+        <figure data-chart="weight"></figure>
+        <figure data-chart="fat"></figure>
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Line chart with projection</h2>
+    <p class="ds__note meta">Progress only. The dotted line is the expected path.</p>
+    <template>
+      <div class="card"><figure data-chart="projection"></figure></div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Prompt</h2>
+    <p class="ds__note meta">The only use of the warning colour.</p>
+    <template>
+      <div class="card stack">
+        <p class="warn">7-day average hasn't dropped for 2 weeks.</p>
+        <div><button type="button" class="button">Dismiss</button></div>
+      </div>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Bottom tab bar</h2>
+    <p class="ds__note meta">Text only. Icons would repeat the labels.</p>
+    <template>
+      <nav class="tabbar" aria-label="Main">
+        <a href="#today" aria-current="page">Today</a><a href="#log">Log</a><a href="#progress">Progress</a><a href="#plan">Plan</a>
+      </nav>
+    </template>
+  </section>
+
+  <section class="ds__section">
+    <h2 class="section-title">Empty state</h2>
+    <template><p class="meta">No food logged today.</p></template>
+  </section>
+</main>
+<div class="sr-only" role="status" id="status"></div>
+<script type="module" src="js/ds.js"></script>
+</body>
+</html>
