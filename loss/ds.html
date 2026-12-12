@@ -25,7 +25,6 @@
   .swatch__box { flex: none; width: var(--tap); height: var(--space-32); border: var(--line) solid var(--control-border); border-radius: var(--radius-control); }
   .bar { height: var(--space-12); background: var(--text-muted); }
   .shape { width: calc(var(--tap) * 2); height: var(--tap); border: var(--line) solid var(--control-border); }
-  .inline { display: flex; flex-wrap: wrap; gap: var(--space-12); }
 </style>
 </head>
 <body>
@@ -81,7 +80,7 @@
     <h2 class="section-title">Buttons</h2>
     <p class="ds__note meta">One primary button per screen at most. The last one shows keyboard focus.</p>
     <template>
-      <div class="inline">
+      <div class="actions">
         <button type="button" class="button button--primary">Save</button>
         <button type="button" class="button">Edit portion</button>
         <button type="button" class="button is-focus">Focused</button>

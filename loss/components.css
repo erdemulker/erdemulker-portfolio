@@ -42,6 +42,8 @@ a { color: inherit; }
 .key-number { font-size: var(--size-key); font-weight: var(--weight-strong); line-height: var(--leading-number); }
 .warn { color: var(--warn); }
 
+[hidden] { display: none !important; }
+
 /* Layout */
 .page {
   max-width: var(--content-max);
@@ -49,6 +51,11 @@ a { color: inherit; }
   padding: var(--space-16);
 }
 .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+
+/* Room for the fixed tab bar */
+.page--tabs { padding-bottom: calc(var(--tap) + var(--space-32) + env(safe-area-inset-bottom)); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+.actions--end { align-items: center; justify-content: space-between; }
 
 /* Card */
 .card {
@@ -265,6 +272,7 @@ ul.card { padding-block: var(--space-8); }
   column-gap: var(--space-16);
   margin-bottom: var(--space-8);
 }
+.chart__head [data-note] { display: block; }
 .chart__value { font-size: var(--size-title); font-weight: var(--weight-strong); line-height: var(--leading-number); }
 .chart__plot { height: var(--chart-height); touch-action: pan-y; }
 .chart__plot svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -298,6 +306,12 @@ ul.card { padding-block: var(--space-8); }
 }
 .tabbar a[aria-current="page"] { color: var(--accent); font-weight: var(--weight-strong); }
 .tabbar a:focus-visible { outline-offset: calc(var(--line-strong) * -1); }
+
+.tabbar--fixed {
+  position: fixed;
+  inset: auto 0 0;
+  padding-inline: max(var(--space-4), calc((100% - var(--content-max)) / 2));
+}
 
 /* Windows high contrast */
 @media (forced-colors: active) {
